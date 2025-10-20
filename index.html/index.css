@@ -1,251 +1,236 @@
-.navbar{
-    font-family: Montserrat
-sans-serif;
-font-weight: 800;
-font-size: 16px;
+/*========================= 
+    Base Styles & Typography 
+=========================*/
+:root {
+    --primary-font: 'Montserrat', sans-serif;
+    --secondary-font: 'Poppins', sans-serif;
+    --text-color: #748182;
+    --main-bg: #fff;
+    --light-bg: #f5f5f5;
 }
-.daniels{
-    z-index: 9999;
-}
-.hello{
-font-size: 50px;
-font-family: Montserrat
-sans-serif;
-font-weight: 800;
-}
-.about{
-    font-family: Montserrat
-sans-serif;
-font-size: 30px;
-font-weight: 800;
-}
-.pp{
-    font-family: Poppins
-sans-serif;
-font-size: 15px;
-font-weight: 400;
-color: 
-#748182;
-}
-span{
-    color: black;
-    font-size: 20px;
-}
-p{
-        font-family: Poppins
-sans-serif;
-font-size: 15px;
-font-weight: 400;
-color: 
-#748182;
 
+body {
+    font-family: var(--secondary-font);
+    color: var(--text-color);
 }
-.server h1 h3{
-   font-family:  Montserrat
-sans-serif;
-font-size: 18px;
-font-weight: 800px;
+
+.navbar {
+    font-family: var(--primary-font);
+    font-weight: 800;
 }
-.contect{
-    translate: 200% 0;
-    border-bottom: 3px black dotted;
-    width: 20%;
-    text-align: center;
-    opacity: 0.8;
+
+/* Titles and Headers */
+.display-1 {
+    font-family: var(--primary-font);
+    font-weight: 800;
 }
-.daniels{
+
+.about-title, .section-title {
+    font-family: var(--primary-font);
+    font-size: 30px;
+    font-weight: 800;
+    position: relative;
+    margin-bottom: 5rem !important; /* مسافة كافية للخط تحت العنوان */
+}
+
+/* Underline Effect for Titles */
+.section-title::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -30px;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 15 L80 15' stroke='black' stroke-dasharray='1 5' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+/* Paragraphs */
+.pp {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-color);
+}
+.pp span {
+    color: black;
+    font-size: 15px;
+}
+
+/*========================= 
+    HOME SECTION (HERO) 
+=========================*/
+.daniels {
     background-image: url(../img/bg.jpg);
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
-    position: relative;
 }
-.Hello{
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
+/* تم تعديل الـ opacity إلى 0.8 لزيادة وضوح النص الأبيض */
+.overlay {
     background-color: black;
-    opacity: 0.5;
+    opacity: 0.8; 
 }
-.header{
-    z-index: 99999;
-}
-.Design{
+
+/* Typing Animation */
+.design-text {
     position: relative;
-}
-.Design::before{
-    content: "Designer";
+    min-width: 200px; /* لضمان وجود مساحة للكلمات */
     color: white;
+}
+
+.design-text::before {
+    content: "Web Designer";
     animation: words 9s infinite;
 }
-.Design{
 
-    font-size: 35px;
-    font-weight: 600;
-    min-width: 200px
-    }
-
-.Design::after{
+/* Vertical Cursor Blink Animation */
+.design-text::after {
     content: "";
     position: absolute;
-    width: 0;
-    height: 60%;
-    margin-top: 10px;
-    background-color: #040404;
+    top: 5px;
+    right: -10px; /* بجوار الكلمة */
+    width: 2px;
+    height: 80%;
+    background-color: white;
+    animation: cursor 0.7s infinite;
+}
+
+@keyframes cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes words {
+    0%, 15% { content: "Web Designer"; }
+    16%, 30% { content: "Freelancer"; }
+    31%, 45% { content: "Photographer"; }
+    46%, 60% { content: "Developer"; }
+    61%, 75% { content: "Front-End"; }
+    76%, 100% { content: "Mina Romani"; } 
+}
+
+/* Social Icons */
+.social-icons i {
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+.social-icons i:hover {
+    background-color: white;
+    color: black !important;
+}
+
+/*========================= 
+    ABOUT SECTION 
+=========================*/
+.aboutas {
+    background-color: var(--main-bg);
+}
+
+.image-wrapper img {
     border-radius: 5px;
-    border-left: 2px solid white;
-    animation: cursor 7s infinite , typing 20s steps(10)infinite;
 }
 
-@keyframes cursor{
-
-    to{
-        border-left: 2px solid #040404;
-
-
-    }
+/* Image Hover Effect */
+.image-wrapper {
+    position: relative;
+    padding-left: 20px; /* مسافة للحد الأيسر */
+}
+.image-wrapper::after {
+    content: "";
+    position: absolute;
+    bottom: -30px; /* مكان الظل */
+    left: 0;
+    width: 90%;
+    height: 90%;
+    background-color: var(--light-bg);
+    z-index: -1;
+    border-radius: 5px;
 }
 
-
-@keyframes words{
-
-    0%,10%{
-
-         content:"LarryDaniels";
-    }
-    11%,20%{
-
-         content: "Developer";
-    }
-    21%,30%{
-
-         content: "Design";
-    }
+/* Progress Bars */
+.progress {
+    height: 8px;
+    border-radius: 5px;
 }
-@keyframes typing{
-   10%,15%,30%,35%,50%,55%,70%,75%,90%,95%{
-        width: 0;
-    }
-    5%,20%,25%,40%,45%,60%,65%,80%,85%{
-            width:0;
+.progress-bar {
+    background-color: black !important;
 }
+
+/*========================= 
+    SERVICES SECTION 
+=========================*/
+.server {
+    background-color: var(--light-bg);
 }
-.Portfolio{
-    position:relative;    
+.service-card {
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
-.Graphicn{
-    position:absolute;
+.service-card:hover {
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+.service-card i {
+    color: black;
+    font-size: 30px;
+    transition: color 0.3s;
+}
+.service-card:hover i {
+    color: var(--text-color);
+}
+
+/*========================= 
+    PORTFOLIO SECTION 
+=========================*/
+.nav-pills .nav-link {
+    color: black;
+    border-radius: 0;
+    font-family: var(--primary-font);
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+.nav-pills .nav-link.active,
+.nav-pills .nav-link:hover {
+    background-color: black;
+    color: white;
+}
+
+/* Portfolio Item Hover Effect (Overlay) */
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.portfolio-item img {
+    transition: transform 0.5s;
+    height: auto;
+}
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Portfolio Item Overlay */
+.portfolio-item::after {
+    content: '';
+    position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: white;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.9); /* خلفية بيضاء شبه شفافة */
     opacity: 0;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-}
-.Graphicn:hover{
-    opacity: 0.8;
-}
-.Graphicn i:hover{
-    color: rgb(228, 32, 32);
-}
-.card-img{
-    position:relative;   
-}
-.card-2{
-    position:absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 63%;
-    background-color: white;
-    opacity: 0;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-}
-.card-2:hover{
-    opacity: 0.8;
-}
-.card-2 i:hover{
-   color: rgb(221, 5, 5);
-}
-.card-3{
-    position:absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 63%;
-    background-color: white;
-    opacity: 0;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-}
-.card-3:hover{
-    opacity: 0.8;
-}
-.card-3 i:hover{
-   color: rgb(221, 5, 5);
+    transition: opacity 0.3s;
 }
 
-.card44:hover i{
-    color: blue;
+.portfolio-item:hover::after {
+    opacity: 1;
 }
-/* Media Query للهواتف المحمولة وما يماثلها (عرض أقل من 768 بكسل) */
-@media (max-width: 767.98px) {
-    .tab-content .d-flex {
-        /* إجبار حاوية الأعمال على عرض عنصر واحد في الصف بدلاً من صفوف عديدة */
-        flex-direction: column; 
-        gap: 20px !important; /* زيادة التباعد بين العناصر المكدسة */
-    }
-    
-    .Portfolio.row {
-        /* مساعدة في ضمان أن عنصر العمل يأخذ كامل العرض المتاح له */
-        width: 100%; 
-        margin: 0;
-    }
 
-    .Portfolio .proto-card img {
-        /* جعل الصور تستجيب وتأخذ عرض الحاوية بالكامل */
-        width: 100% !important;
-        height: auto;
-    }
-
-    /* 3. تعديل عناصر الـ Carousel (الآراء/الشهادات)
-      تقليل حجم الصورة في الكاروسيل لتناسب الهاتف
-    */
-    .test2 {
-        width: 80px !important; /* تصغير حجم الصورة */
-    }
-
-    /* تقليل التباعد العلوي والسفلي في الكاروسيل لتقليل المساحة الفارغة */
-    .carousel-item {
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-}
-}
-/* Media Query للأجهزة اللوحية (بين 768 بكسل و 991.98 بكسل) */
-@media (min-width: 768px) and (max-width: 991.98px) {
-    /* يمكنك ترك هذا فارغًا إذا كانت إعدادات Bootstrap الافتراضية جيدة.
-      أو يمكنك تعديل الـ gap بين العناصر إذا كانت قريبة جدًا:
-    */
-    .tab-content .d-flex {
-        gap: 15px !important;
-    }
-    
-    /* التأكد من أن كل عنصر يأخذ تقريباً نصف العرض ليعرض اثنين في الصف */
-    .Portfolio.row {
-        width: calc(50% - 15px); /* مثال لضبط العرض */
-}
+/*========================= 
+    TESTIMONIALS SECTION 
+=========================*/
+.testimonial-img {
+width:100px;
 }
